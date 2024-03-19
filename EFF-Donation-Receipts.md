@@ -1,5 +1,3 @@
-# EFF Donation Receipts
-
 For every donation over $10USD, $5USD is donated to the [Electronic Frontier Foundation](https://www.eff.org/) - an organization dedicated to defending your personal liberties online.
 
 As proof of follow-through, I'm posting the donation receipts as well as the donation(s) they're tied to.
