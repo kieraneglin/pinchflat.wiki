@@ -49,13 +49,13 @@ For the reasons outlined in the question above, it can be due to the app avoidin
 
 The other reason is that the next indexing gets scheduled only _after_ the current one completes. For example: if you set your Media Profile to index every 60 minutes and the indexing task takes 30 minutes to complete, it'll _actually_ run every 90 minutes, since that 60 minute interval was only applied after the 30 minute indexing task completed. This is expected because it's the best way to ensure indexing tasks don't overlap and other tasks can run in a timely-ish manner.
 
-For those reasons, it's not recommended to index a large channel frequently. As an arbitrary rule of thumb, I wouldn't index a channel with >500 videos more than daily or a channel with >1000 videos more than weekly. BUT - Pinchflat offers something new for handling large channels called Fast Indexing. See Below.
+For those reasons, it's not recommended to index a large channel frequently. See above for some guidelines on index frequency.
 
 ## What is Fast Indexing?
 
 Fast Indexing is an option you can set per-source. It's a toggle under the "Index Frequency" field.
 
-Normal indexing uses yt-dlp to scan the entire source on your specified frequency, but it's very slow for large sources. This is the most accurate way to find uploaded media with the tradeoff being that pairing a large source with frequent indexing will result in you spending most of your time indexing those sources. Only so many indexing operations can run at the same time, so this can impact your other source's ability to index.
+Normal indexing uses `yt-dlp` to scan the entire source on your specified frequency, but it's very slow for large sources. This is the most accurate way to find uploaded media with the tradeoff being that pairing a large source with frequent indexing will result in you spending most of your time indexing those sources. Only so many indexing operations can run at the same time, so this can impact your other source's ability to index.
 
 Fast indexing takes a different approach. It still does an initial scan the slow way but after that it uses an RSS feed to frequently check for new videos. This has the potential to be hundreds of times faster, but it can miss videos if the uploader un-privates an old video or uploads dozens of videos in the space of a few minutes. It works well for most channels or playlists but it's not perfect.
 
@@ -65,7 +65,7 @@ Fast indexing is experimental so please report any issues on GitHub.
 
 ## Will Pinchflat delete videos if they're removed from the Source or I change my filters?
 
-No, and this is not a planned feature. Pinchflat is (currently) only meant to be additive - there is no logic for deleting files when they're removed from the source, after a certain time period, or if you update your filters.
+No, and this is not a planned feature. Pinchflat is only meant to be additive - there is no logic for deleting files when they're removed from the source, after a certain time period, or if you update your filters.
 
 ## I only want certain videos from a Source - how can I only download those?
 
