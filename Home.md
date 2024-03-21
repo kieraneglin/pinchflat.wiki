@@ -1,4 +1,4 @@
-Welcome to the Pinchflat docs! Check out the sidebar to get help on specific topics
+Welcome to the Pinchflat docs! Check out the sidebar to get help on specific topics.  The [FAQ](https://github.com/kieraneglin/pinchflat/wiki/Frequently-Asked-Questions) is a great place to start!
 
 ## What it does
 
