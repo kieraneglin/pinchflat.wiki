@@ -13,10 +13,80 @@ There is no explicit media center integration. Instead, Pinchflat can format the
 - Set up your media center app to look for TV shows in the directory created above. In the example above, you'd configure it to look in the `/shows/` directory
    - NOTE: in Plex you likely want to enable `Prefer local metadata` and `Use local assets`. This is found in "TV Shows" > Manage Library > Edit > Advanced
 
+## What is indexing/how does it work?
+
+Indexing is the act of scanning a channel or playlist (aka: Source) for new media. 
+
+There are a few ways to do this. Pinchflat's approach is to build a list of _all_ media belonging to a Source, regardless of any filters or preferences you've applied. It then uses your filters on its internal list of known content to decide what to then download. This has a few benefits, but the biggest one is that changing your filters doesn't mean the Source needs to be indexed again.
+
+## I just added a new Source, why isn't it indexing or downloading?
+
+Pinchflat is configured to only perform a certain number of operations at the same time. This is a necessity since being too aggressive in fetching/downloading content will result in Google rate limiting your IP, causing downloads and indexing to fail. These failures will have a cascading effect, grinding things to a halt. The app _is_ build to gracefully recover from these types of failures but it takes time for Google to ease up on it rate limiting. It's overall _very_ preferable to be more conservative to prevent this situation in the first place.
+
+That said, it's perfectly normal for there to be a substantial delay in downloading if you're adding a bunch of large sources at the same time. Pinchflat uses a few tricks to start downloads as soon as possible but it can still take dozens of hours to do an initial download of a large channel (although subsequent runs can be MUCH faster).
+
+If you want to be sure, check the logs for entries concerning `yt-dlp` being called. If those are showing up, the app is still chugging along!
+
+## How frequently should I be indexing a Source?
+
+It's important to set a smart indexing frequency to ensure all sources can be updated in a timely manner (see below). Being too aggressive with indexing can actually result in you waiting _longer_ for new content than if you had set more patient rules!
+
+There's no hard-and-fast rules here, but you should try to balance channel size vs. upload frequency. Here are some general guidelines:
+
+- Any number of videos and uploads 3+ times a day - use fast indexing (see below)
+- 100+ videos and uploads daily or a few times a week - use fast indexing
+- 1,000+ videos and uploads a few times a month - use fast indexing
+- 100-1,000 videos and uploads a few times a month - index weekly
+- 100-1,000 videos and is and uploads rarely or is a dead channel - index monthly
+- Under 100 videos is so quick to index that it doesn't matter as much. Just set it based on the general frequency of video uploads (eg: if they upload 2-3 times a month, I'd set it to index weekly)
+- If it's a playlist that will rarely change, set it to index monthly
+
+## My Source isn't indexing on the schedule I set - what gives?
+
+This is expected and can come from a few places.
+
+For the reasons outlined in the question above, it can be due to the app avoiding running too many `yt-dlp` commands at the same time. If you have many Sources that should index at the same time, it'll stagger them to prevent you from being rate limited.
+
+The other reason is that the next indexing gets scheduled only _after_ the current one completes. For example: if you set your Media Profile to index every 60 minutes and the indexing task takes 30 minutes to complete, it'll _actually_ run every 90 minutes, since that 60 minute interval was only applied after the 30 minute indexing task completed. This is expected because it's the best way to ensure indexing tasks don't overlap and other tasks can run in a timely-ish manner.
+
+For those reasons, it's not recommended to index a large channel frequently. As an arbitrary rule of thumb, I wouldn't index a channel with >500 videos more than daily or a channel with >2000 videos more than weekly. BUT - Pinchflat offers something new for handling large channels called Fast Indexing. See Below.
+
+## What is Fast Indexing?
+
+Fast Indexing is an option you can set per-source. It's a toggle under the "Index Frequency" field.
+
+Normal indexing uses yt-dlp to scan the entire source on your specified frequency, but it's very slow for large sources. This is the most accurate way to find uploaded media with the tradeoff being that pairing a large source with frequent indexing will result in you spending most of your time indexing those sources. Only so many indexing operations can run at the same time, so this can impact your other source's ability to index.
+
+Fast indexing takes a different approach. It still does an initial scan the slow way but after that it uses an RSS feed to frequently check for new videos. This has the potential to be hundreds of times faster, but it can miss videos if the uploader un-privates an old video or uploads dozens of videos in the space of a few minutes. It works well for most channels or playlists but it's not perfect.
+
+To make up for this limitation, a normal index is still run monthly to catch any videos that were missed by fast indexing. Fast indexing overrides the normal index frequency.
+
+Fast indexing is experimental so please report any issues on GitHub. It's only recommended for sources with over 200-ish videos and that upload frequently. Not recommended for small or inactive sources. 
+
+## Will Pinchflat delete videos if they're removed from the Source or I change my filters?
+
+No, and this is not a planned feature. Pinchflat is (currently) only meant to be additive - there is no logic for deleting files when they're removed from the source, after a certain time period, or if you update your filters.
+
+## I only want certain videos from a Source - how can I only download those?
+
+You have a few options!
+
+- If it's a small number of videos that won't be updated frequently, create a new playlist with those videos and use _that_ as the source
+- If the titles always contain certain words, enabled advanced mode in your Source (upper right) and use a "Title Filter Regex". This will only download videos whose titles match that regular expression.
+- If you only want to download after a certain date, set the Source's "Download Cutoff Date" to a `YYYY-MM-DD` date. Only videos uploaded _after_ that date will be downloaded
+
+## How can I test that filtering works as expected? 
+
+You may want to test your "Title Filter Regex", "Download Cutoff Date", handling of shorts vs. livestreams, etc., before you actually start downloading the content.
+
+The best way to do this is to disable "Download Media" in your Source. The Source will still be indexed, but you can check the "Pending Media" tab when viewing a Source to ensure that only the media you expect is set to be downloaded. NOTE: this page does not update live and you _must_ reload the page to see the latest.
+
+Once you're confident everything is working as expected, update the Source to download media and it'll get to it!
+
 ## Can I import my existing library into Pinchflat?
 
-This is not currently possible and is not a planned feature
+This is not currently possible and is not a planned feature.
 
 ## Can I download one-off videos?
 
-Not currently but this _is_ planned. This likely won't be added for a while since the initial focus is on bulk media downloading
+Not currently but this _is_ planned. This likely won't be added for a while since the initial focus is on bulk media downloading.
