@@ -19,14 +19,6 @@ Indexing is the act of scanning a channel or playlist (aka: Source) for new medi
 
 There are a few ways to do this. Pinchflat's approach is to build a list of _all_ media belonging to a Source, regardless of any filters or preferences you've applied. It then uses your filters on its internal list of known content to decide what to then download. This has a few benefits, but the biggest one is that changing your filters doesn't mean the Source needs to be indexed again.
 
-## I just added a new Source, why isn't it indexing or downloading?
-
-Pinchflat is configured to only perform a certain number of operations at the same time. This is a necessity since being too aggressive in fetching/downloading content will result in Google rate limiting your IP, causing downloads and indexing to fail. These failures will have a cascading effect, grinding things to a halt. The app _is_ build to gracefully recover from these types of failures but it takes time for Google to ease up on it rate limiting. It's overall _very_ preferable to be more conservative to prevent this situation in the first place.
-
-That said, it's perfectly normal for there to be a substantial delay in downloading if you're adding a bunch of large sources at the same time. Pinchflat uses a few tricks to start downloads as soon as possible but it can still take dozens of hours to do an initial download of a large channel (although subsequent runs can be MUCH faster).
-
-If you want to be sure, check the logs for entries concerning `yt-dlp` being called. If those are showing up, the app is still chugging along!
-
 ## How frequently should I be indexing a Source?
 
 It's important to set a smart indexing frequency to ensure all sources can be updated in a timely manner (see below). Being too aggressive with indexing can actually result in you waiting _longer_ for new content than if you had set more patient rules!
@@ -40,6 +32,14 @@ There's no hard-and-fast rules here, but you should try to balance channel size 
 - 100-1,000 videos and is and uploads rarely or is a dead channel - index monthly
 - Under 100 videos is so quick to index that it doesn't matter as much. Just set it based on the general frequency of video uploads (eg: if they upload 2-3 times a month, I'd set it to index weekly)
 - If it's a playlist that will rarely change, set it to index monthly
+
+## I just added a new Source, why isn't it indexing or downloading?
+
+Pinchflat is configured to only perform a certain number of operations at the same time. This is a necessity since being too aggressive in fetching/downloading content will result in Google rate limiting your IP, causing downloads and indexing to fail. These failures will have a cascading effect, grinding things to a halt. The app _is_ build to gracefully recover from these types of failures but it takes time for Google to ease up on it rate limiting. It's overall _very_ preferable to be more conservative to prevent this situation in the first place.
+
+That said, it's perfectly normal for there to be a substantial delay in downloading if you're adding a bunch of large sources at the same time. Pinchflat uses a few tricks to start downloads as soon as possible but it can still take dozens of hours to do an initial download of a large channel (although subsequent runs can be MUCH faster).
+
+If you want to be sure, check the logs for entries concerning `yt-dlp` being called. If those are showing up, the app is still chugging along!
 
 ## My Source isn't indexing on the schedule I set - what gives?
 
