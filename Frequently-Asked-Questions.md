@@ -49,7 +49,7 @@ For the reasons outlined in the question above, it can be due to the app avoidin
 
 The other reason is that the next indexing gets scheduled only _after_ the current one completes. For example: if you set your Media Profile to index every 60 minutes and the indexing task takes 30 minutes to complete, it'll _actually_ run every 90 minutes, since that 60 minute interval was only applied after the 30 minute indexing task completed. This is expected because it's the best way to ensure indexing tasks don't overlap and other tasks can run in a timely-ish manner.
 
-For those reasons, it's not recommended to index a large channel frequently. As an arbitrary rule of thumb, I wouldn't index a channel with >500 videos more than daily or a channel with >2000 videos more than weekly. BUT - Pinchflat offers something new for handling large channels called Fast Indexing. See Below.
+For those reasons, it's not recommended to index a large channel frequently. As an arbitrary rule of thumb, I wouldn't index a channel with >500 videos more than daily or a channel with >1000 videos more than weekly. BUT - Pinchflat offers something new for handling large channels called Fast Indexing. See Below.
 
 ## What is Fast Indexing?
 
@@ -61,7 +61,7 @@ Fast indexing takes a different approach. It still does an initial scan the slow
 
 To make up for this limitation, a normal index is still run monthly to catch any videos that were missed by fast indexing. Fast indexing overrides the normal index frequency.
 
-Fast indexing is experimental so please report any issues on GitHub. It's only recommended for sources with over 200-ish videos and that upload frequently. Not recommended for small or inactive sources. 
+Fast indexing is experimental so please report any issues on GitHub.
 
 ## Will Pinchflat delete videos if they're removed from the Source or I change my filters?
 
