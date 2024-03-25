@@ -2,11 +2,12 @@ You can optionally pass along your YouTube cookies to download private playlists
 
 Here's how to set it up:
 
-1. Get your login cookies using this [guide](https://www.reddit.com/r/youtubedl/wiki/cookies/). In my case, [this comment](https://github.com/yt-dlp/yt-dlp/issues/8227#issuecomment-1793513579) helped.
+1. Set up Pinchflat and start the app at least once so all the required directories are created
+2. Get your login cookies using this [guide](https://www.reddit.com/r/youtubedl/wiki/cookies/). In my case, [this comment](https://github.com/yt-dlp/yt-dlp/issues/8227#issuecomment-1793513579) helped.
    - Do NOT share your cookie file with anyone and do NOT include it in bug reports
-2. Locate your config directory for Pinchflat (either on the host or in the container) and look for the `/extras/cookies.txt` file. This file should be empty.
+3. Locate your config directory for Pinchflat (either on the host or in the container) and look for the `/extras/cookies.txt` file. This file should be empty.
    - If you're decent in the CLI, open the container's console and run `nano /config/extras/cookies.txt`
-3. Paste your cookies from step 1 in the `cookies.txt` file
-4. That's it! You don't need to reboot the app.
+4. Paste your cookies from step 1 in the `cookies.txt` file
+5. That's it! You don't need to reboot the app.
 
 If you're having trouble, check your Docker container logs. If you see something like `YouTube said: The playlist does not exist`, there's a _very_ high chance the problem is how you've acquired or formatted your cookies which is a concern of `yt-dlp`, not Pinchflat. Feel free to open an issue, but you'll have more luck checking out the `yt-dlp` issue tracker/Discord.
