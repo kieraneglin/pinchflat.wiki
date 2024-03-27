@@ -33,7 +33,7 @@ Test that opening the app makes you enter these credentials before moving on.
 
 "Wait! I can't serve content to my podcast app now!", you're saying. And you're right!
 
-A requirement of working with your podcast app is that the endpoints for reading the XML feed, getting the feed assets (like cover image), and streaming media are accessible via an unchanging URL that requires no configuration. Essentially, these routes need to live 100% outside of the app's authentication. All routes are protected by default, but if you want to exclude these routes from authentication simply set the `EXPOSE_FEED_ENDPOINTS` env var to any value. For example of what we have so far:
+A requirement of working with your podcast app is that the endpoints for reading the XML feed, getting the feed assets (like cover image), and streaming media are accessible via an unchanging URL that requires no configuration. Essentially, these routes need to live 100% outside of the app's authentication. All routes are protected by default, but if you want to exclude these routes from authentication simply set the `EXPOSE_FEED_ENDPOINTS` env var to any value. Here's an example of what we have so far:
 
 ```bash
 docker run
