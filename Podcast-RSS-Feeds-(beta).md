@@ -50,7 +50,7 @@ docker run
 
 This is a technical digression that doesn't impact setup, but it's good to be aware of the security implications of what you're doing.
 
-Internally, the app uses numeric IDs to reference resources (eg: in the route `sources/59/media/660` I'm talking about the `59` and the `660`). If this is how we served data to the RSS feed, it would be trivially easy for an attacker to use an [enumeration/forced browsing](https://owasp.org/www-community/attacks/Forced_browsing) approach to start looking through the content you've downloaded. After all, they'd just need to try swapping `660` for `661` then `662`, etc. This application is fairly low-stakes, but I'd rather not invite that possibility in the first place.
+Internally the app uses numeric IDs to reference resources (eg: in the route `sources/59/media/660` I'm talking about the `59` and the `660`). If this is how we served data to the RSS feed, it would be trivially easy for an attacker to use an [enumeration/forced browsing](https://owasp.org/www-community/attacks/Forced_browsing) approach to start looking through the content you've downloaded. After all, they'd just need to try swapping `660` for `661` then `662`, etc. This application is fairly low-stakes, but I'd rather not invite that possibility in the first place.
 
 To mitigate this, any external URLs reference media via a universally unique identifier (UUID). This isn't perfect security since anyone who knows the URL for media can access it, but it makes it essentially impossible to guess a URL in the first place.
 
