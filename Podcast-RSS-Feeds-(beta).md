@@ -65,7 +65,7 @@ By now you should have done the following:
 Almost done! Now, you just need to add your RSS feed to your podcast app:
 
 - Visit Pinchflat from your custom domain. **_This is critical_**
-- Create and download a new source
+- Create a new source and download some content
 - When viewing the source, click "Actions" along the top then "Copy RSS Feed"
 - Enter that feed URL into your podcast app
 - That's it!
