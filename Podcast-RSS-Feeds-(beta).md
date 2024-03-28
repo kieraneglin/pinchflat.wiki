@@ -6,6 +6,7 @@ RSS Feeds can be used to bring your content from Pinchflat into your favourite p
 
 - Your Pinchflat instance is accessible outside your network via an _unchanging_ domain. I'm leaving this as an exercise to the reader
    - _Must_ be served via a reverse proxy/similar - a VPN will not work since the 3rd party podcast app needs to be able to access your domain without configuration. I use NGINX Proxy Manager on UnRAID
+   - Tailscale can work well here
    - You can probably use a CF Tunnel but you will be streaming media which is against CF's ToS. Do what you will, but don't say I didn't tell ya'!
    - You need to be serving the site over `https`
 
@@ -64,7 +65,7 @@ By now you should have done the following:
 
 Almost done! Now, you just need to add your RSS feed to your podcast app:
 
-- Visit Pinchflat from your custom domain. **_This is critical_**
+- ⚠️ **_Visit Pinchflat from your custom domain. This is crucial._** ⚠️
 - Create a new source and download some content
 - When viewing the source, click "Actions" along the top then "Copy RSS Feed"
 - Enter that feed URL into your podcast app
