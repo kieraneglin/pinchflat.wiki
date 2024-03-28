@@ -5,8 +5,8 @@ RSS Feeds can be used to bring your content from Pinchflat into your favourite p
 ## Pre-requisites
 
 - Your Pinchflat instance is accessible outside your network via an _unchanging_ domain. I'm leaving this as an exercise to the reader
-   - _Must_ be served via a reverse proxy/similar - most VPNs will not work since the 3rd party podcast app needs to be able to access your domain without configuration. I use NGINX Proxy Manager on UnRAID
-   - Tailscale can work well here
+   - _Must_ be served via a reverse proxy/similar - a VPN will likely not work since some 3rd party podcast apps needs to be able to access your domain without configuration. I use NGINX Proxy Manager on UnRAID
+   - Despite the previous warning, Tailscale can work well here
    - You can probably use a CF Tunnel but you will be streaming media which is against CF's ToS. Do what you will, but don't say I didn't tell ya'!
    - You need to be serving the site over `https`
 
