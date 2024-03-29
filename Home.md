@@ -10,16 +10,7 @@ If it doesn't work for your use case, please make a feature request! You can als
 
 ## Features
 
-- Self-contained - just one Docker container with no external dependencies
-- Powerful naming system so content is stored where and how you want it
-- Easy-to-use web interface with presets to get you started right away
-- First-class support for media center apps like Plex, Jellyfin, and Kodi
-- Automatically downloads new content from channels and playlists
-  - Uses a novel approach to download new content more quickly than other apps
-- Supports downloading audio content
-- Custom rules for handling YouTube Shorts and livestreams
-- Advanced options like setting cutoff dates and filtering by title
-- Reliable hands-off operation
+[Main feature list](https://github.com/kieraneglin/pinchflat?tab=readme-ov-file#features)
 
 ## Pre-release disclaimer
 
