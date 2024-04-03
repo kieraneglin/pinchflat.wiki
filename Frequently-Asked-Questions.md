@@ -65,7 +65,7 @@ Fast indexing is experimental so please report any issues on GitHub.
 
 ## Will Pinchflat delete videos if they're removed from the Source or I change my filters?
 
-Yes and no. There is no logic for deleting files when they're removed from the source or if you update your filters. However, you can set a Source to automatically delete media after a certain number of days ([docs](https://github.com/kieraneglin/pinchflat/wiki/Automatically-Delete-Media))
+Yes and no. There is no logic for deleting files when they're removed from the source or if you update your filters (and this is not planned). However, you can set a Source to automatically delete media after a certain number of days ([docs](https://github.com/kieraneglin/pinchflat/wiki/Automatically-Delete-Media))
 
 ## I only want certain videos from a Source - how can I only download those?
 
