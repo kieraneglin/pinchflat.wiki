@@ -1,4 +1,5 @@
-<sup><em>A beta feature in a beta app? When will it end!</em></sup>
+> [!NOTE]  
+> The below steps _may_ not be required depending on your podcast app. If your podcast app doesn't rely on 3rd party servers for its core functionality, you might be able to use a VPN instead. If a VPN works for you, skip to the `Putting it all together` section below
 
 RSS Feeds can be used to bring your content from Pinchflat into your favourite podcast app/RSS reader, but it takes a little setup to do so securely:
 
@@ -6,7 +7,6 @@ RSS Feeds can be used to bring your content from Pinchflat into your favourite p
 
 - Your Pinchflat instance is accessible outside your network via an _unchanging_ domain. I'm leaving this as an exercise to the reader
    - It works best to use a reverse proxy or similar - I use NGINX Proxy Manager on UnRAID 
-   - A VPN _may_ not work since some 3rd party podcast apps attempt to access your domain from their servers. If you app performs all fetching on-device, it may work. Worth a shot if you already have one set up
    - You can probably use a CF Tunnel but you will be streaming media which is against CF's ToS. Do what you will, but don't say I didn't tell ya'!
    - You may need to serve the site over `https` (but you really should, anyway)
 
@@ -28,7 +28,8 @@ docker run
 
 It's recommended to use the app-provided authentication rather than any authentication provided by your reverse proxy unless you know what you're doing. See the next step for the reason why. 
 
-Test that opening the app makes you enter these credentials before moving on.
+> [!IMPORTANT]  
+> Test that opening the app makes you enter these credentials before moving on.
 
 ## Exposing feed endpoints
 
