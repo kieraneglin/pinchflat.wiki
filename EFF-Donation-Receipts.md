@@ -2,6 +2,12 @@ For every donation over $10USD, $5USD is donated to the [Electronic Frontier Fou
 
 As proof of follow-through, I'm posting the donation receipts as well as the donation(s) they're tied to.
 
+## 2024-04-29
+
+$15USD donation for PayPal transactions ending in `1582A`, `82906`, and `1711F`
+
+<img src="https://github.com/kieraneglin/pinchflat/assets/569917/84c175e0-d848-439f-adec-e977bd929041" width="500">
+
 ## 2024-04-17
 
 $10USD donation for PayPal transactions ending in `1415S` and `39311`
