@@ -87,6 +87,6 @@ Once you're confident everything is working as expected, update the Source to do
 
 This is not currently possible and is not a planned feature.
 
-## Can I download one-off videos?
+## How do I download one-off videos?
 
-Not currently but this _is_ planned. This likely won't be added for a while since the initial focus is on bulk media downloading.
+This isn't explicitly supported in-app, but there's a very simple workaround! All you have to do is create a new unlisted playlist on YouTube, add the videos you want to that playlist, and add that playlist as a Source in Pinchflat. Don't forget that you can create + add as many unlisted playlists as you'd like if you want to have different download rules for certain videos!
