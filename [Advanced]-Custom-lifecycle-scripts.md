@@ -86,4 +86,91 @@ echo "Data for '$EVENT_TYPE' saved to /tmp/example.json"
   - If successful, this will save an example output in `/tmp/example.json` once the download completes
 - Modify the `lifecycle` script to have the behaviour you actually want
 - Exec into the Pinchflat container
+- You can inspect the generated JSON with `cat /tmp/example.json`
 - Run this command to test your script: `/app/tmp/extras/user-scripts/lifecycle media_downloaded "$(cat /tmp/example.json)"`
+
+### Example Payload
+
+> [!TIP]
+> I won't be keeping this example up-to-date so it's best to generate example JSON using the steps above. This is more of a rough guideline.
+>
+> Note that the payload may be different per-event in the future
+
+```json
+{
+  "id": 1,
+  "description": "...",
+  "title": "...",
+  "source_id": 1,
+  "media_filepath": "...",
+  "upload_date": "2000-01-01",
+  "original_url": "https://www.youtube.com/watch?v=abc123",
+  "uuid": "0c496b24-e012-42d1-8f6d-bd2d59c2b1a3",
+  "prevent_download": false,
+  "prevent_culling": false,
+  "inserted_at": "2000-01-01T00:00:00Z",
+  "updated_at": "2000-01-01T00:00:00Z",
+  "culled_at": null,
+  "media_size_bytes": 40687134,
+  "thumbnail_filepath": "..",
+  "duration_seconds": 500,
+  "nfo_filepath": "...",
+  "livestream": false,
+  "media_downloaded_at": "2000-01-01T00:00:00Z",
+  "media_id": "abc123",
+  "media_redownloaded_at": null,
+  "metadata_filepath": null,
+  "short_form_content": false,
+  "subtitle_filepaths": [],
+  "upload_date_index": 0,
+  "source": {
+    "id": 1,
+    "description": "...",
+    "custom_name": "...",
+    "original_url": "https://www.youtube.com/playlist?list=321cba",
+    "uuid": "bb645fa8-9f7b-4dbf-a8e2-0f6a7d55f4d5",
+    "media_profile_id": 1,
+    "index_frequency_minutes": -1,
+    "fast_index": false,
+    "download_media": true,
+    "download_cutoff_date": null,
+    "retention_period_days": null,
+    "title_filter_regex": null,
+    "output_path_template_override": null,
+    "collection_type": "playlist",
+    "collection_name": "...",
+    "inserted_at": "2000-01-01T00:00:00Z",
+    "updated_at": "2000-01-01T00:00:00Z",
+    "banner_filepath": null,
+    "collection_id": "321cba",
+    "fanart_filepath": null,
+    "last_indexed_at": "2000-01-01T00:00:00Z",
+    "nfo_filepath": "...",
+    "poster_filepath": null,
+    "series_directory": "...",
+    "media_profile": {
+      "id": 1,
+      "name": "...",
+      "output_path_template": "...",
+      "download_subs": true,
+      "download_auto_subs": false,
+      "embed_subs": true,
+      "sub_langs": "en",
+      "download_thumbnail": true,
+      "embed_thumbnail": true,
+      "download_metadata": false,
+      "embed_metadata": true,
+      "shorts_behaviour": "exclude",
+      "livestream_behaviour": "exclude",
+      "preferred_resolution": "1080p",
+      "redownload_delay_days": 1,
+      "download_nfo": true,
+      "download_source_images": true,
+      "sponsorblock_behaviour": "disabled",
+      "sponsorblock_categories": [],
+      "inserted_at": "2000-01-01T00:00:00Z",
+      "updated_at": "2000-01-01T00:00:00Z"
+    }
+  }
+}
+```
