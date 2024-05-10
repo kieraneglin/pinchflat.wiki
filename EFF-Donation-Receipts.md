@@ -1,1 +1,1 @@
-Moved to #234
+Moved to [#234](https://github.com/kieraneglin/pinchflat/issues/234)
