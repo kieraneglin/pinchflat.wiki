@@ -13,6 +13,10 @@ There is no explicit media center integration. Instead, Pinchflat can format the
 - Set up your media center app to look for TV shows in the directory created above. In the example above, you'd configure it to look in the `/shows/` directory
    - NOTE: in Plex you likely want to enable `Prefer local metadata` and `Use local assets`. This is found in "TV Shows" > Manage Library > Edit > Advanced
 
+## How do I download one-off videos?
+
+This isn't explicitly supported in-app, but there's a very simple workaround! All you have to do is create a new unlisted playlist on YouTube, add the videos you want to that playlist, and add that playlist as a Source in Pinchflat. Don't forget that you can create + add as many unlisted playlists as you'd like if you want to have different download rules for certain videos!
+
 ## What is indexing/how does it work?
 
 Indexing is the act of scanning a channel or playlist (aka: Source) for new media. 
@@ -86,7 +90,3 @@ Once you're confident everything is working as expected, update the Source to do
 ## Can I import my existing library into Pinchflat?
 
 This is not currently possible and is not a planned feature.
-
-## How do I download one-off videos?
-
-This isn't explicitly supported in-app, but there's a very simple workaround! All you have to do is create a new unlisted playlist on YouTube, add the videos you want to that playlist, and add that playlist as a Source in Pinchflat. Don't forget that you can create + add as many unlisted playlists as you'd like if you want to have different download rules for certain videos!
