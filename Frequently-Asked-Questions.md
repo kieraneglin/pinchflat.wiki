@@ -12,7 +12,7 @@ There is no explicit media center integration. Instead, Pinchflat can format the
       - Change the other Media Profile options as you see fit, ensuring you enable everything under "Media Center Options"
 - Set up your media center app to look for TV shows in the directory created above. In the example above, you'd configure it to look in the `/shows/` directory
    - NOTE: in Plex you likely want to enable `Prefer local metadata` and `Use local assets`. This is found in "TV Shows" > Manage Library > Edit > Advanced
-- NOTE: I'd strongly recommend keeping your YouTube content in a separate directory from your normal TV shows. It's good to keep things tidy!
+- NOTE: I strongly recommend keeping your YouTube content in a separate directory from your normal TV shows. It's good to keep things tidy!
 
 ## How do I download one-off videos?
 
