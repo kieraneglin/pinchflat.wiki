@@ -9,7 +9,6 @@ Elixir is a personal favourite of mine and is ideal for building fault-tolerant 
 - After a few minutes the app should be accessible at `localhost:4008`
   - Please let me know if you run into any hiccups here - I haven't had to bootstrap the app from scratch in a long time and I might have forgotten something
 - Media downloads and config will be stored in the `tmp` directory. Not the OS's `/tmp` directory, but the one in the root of the project
-- There is a database ERD that's stored at `priv/repo/erd.png`
 
 ### Running tests and linting
 
@@ -20,3 +19,4 @@ Elixir is a personal favourite of mine and is ideal for building fault-tolerant 
 ### Top tips
 
 - Look for any module that ends in `*_worker.ex` - these are where the interesting stuff happens and you can trace back from there to see how the app works. `lib/pinchflat/slow_indexing/media_collection_indexing_worker.ex` is a good place to start
+- There is a database ERD that's stored at `priv/repo/erd.png`
