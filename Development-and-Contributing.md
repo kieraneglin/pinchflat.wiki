@@ -9,6 +9,7 @@ Elixir is a personal favourite of mine and is ideal for building fault-tolerant 
 - After a few minutes the app should be accessible at `localhost:4008`
   - Please let me know if you run into any hiccups here - I haven't had to bootstrap the app from scratch in a long time and I might have forgotten something
 - Media downloads and config will be stored in the `tmp` directory. Not the OS's `/tmp` directory, but the one in the root of the project
+- There is a database ERD that's stored at `priv/repo/erd.png`
 
 ### Running tests and linting
 
