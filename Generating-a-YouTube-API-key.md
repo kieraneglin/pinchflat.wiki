@@ -12,6 +12,7 @@ Most users don't need this, but it can make a huge difference if you're attempti
 ## Generating the key
 
 1. Visit the [Google Cloud Console](https://console.cloud.google.com)
+   - IMPORTANT: make sure you're using the expected Google account. You can select the account you're using in the upper right
 2. Create a new project. Note that the text you see in the upper left may be different than mine:
 
 <img src="https://github.com/kieraneglin/pinchflat/assets/569917/5b746fc9-dc2f-4cba-9ba6-9c4a9531c3ed" width="1000">
