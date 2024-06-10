@@ -2,7 +2,10 @@
 
 You can give Pinchflat a YouTube API key if you need Fast Indexing to be _even faster_ and more accurate.
 
-Most users don't need this, but it can make a huge difference if you're attempting to archive videos that are frequently quickly deleted or restricted after uploading. By default an API key can perform Fast Indexing for ~65 sources with a polling interval of 10 minutes. If there's an issue with your API access the app will fall back to RSS.
+Most users don't need this, but it can make a huge difference if you're attempting to archive videos that are frequently quickly deleted or restricted after uploading.
+
+> [!NOTE]
+> By default an API key can perform Fast Indexing for ~65 sources with a polling interval of 10 minutes. If there's an issue with your API access the app will fall back to RSS.
 
 > [!CAUTION]  
 > You are at Google's mercy when using the API. If they don't like what you're doing they can restrict/revoke your API access entirely or, potentially, even ban your Google account.
