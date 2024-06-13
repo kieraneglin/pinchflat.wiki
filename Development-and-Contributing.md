@@ -16,6 +16,8 @@ Elixir is a personal favourite of mine and is ideal for building fault-tolerant 
 - Run `mix test` to run the tests
 - Run `mix check` to do a full testing, linting, and static analysis pass
 
+NOTE: I've put as many tooling config files as possible in the `tooling/` directory. The CLI commands above will Just Work™, but you may have to tell any editor tooling to look in that directory for its config files.
+
 ### Top tips
 
 - Look for any module that ends in `*_worker.ex` - these are where the interesting stuff happens and you can trace back from there to see how the app works. `lib/pinchflat/slow_indexing/media_collection_indexing_worker.ex` is a good place to start
