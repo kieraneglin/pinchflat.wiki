@@ -1,5 +1,5 @@
 > [!CAUTION]  
-> yt-dlp no longer recommends using YouTube cookies since they can cause YouTube to issue IP bans. This is an evolving situation but the recommendation for now is to not use this feature
+> yt-dlp no longer recommends using YouTube cookies since they can cause YouTube to issue IP bans. This is an evolving situation but the recommendation for now is to not use this feature until more is known
 
 You can optionally pass along your YouTube cookies to download private playlists or age-restricted content. This is a feature of `yt-dlp` and I don't know if this presents any risk of your account getting banned - perform at your own risk.
 
