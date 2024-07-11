@@ -4,6 +4,7 @@ Elixir is a personal favourite of mine and is ideal for building fault-tolerant 
 
 ### Local setup
 
+- Navigate to the Pinchflat project directory
 - `touch .env` 
   - There's no need to add anything to this file but the file itself must exist
   - This is mostly used for experimentation that involves values that I don't want to accidentally capture in git history. This file isn't used for normal function of the app
