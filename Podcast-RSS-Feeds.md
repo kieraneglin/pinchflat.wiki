@@ -10,7 +10,7 @@ RSS Feeds can be used to bring your content from Pinchflat into your favourite p
    - You can probably use a CF Tunnel but you will be streaming media which is against CF's ToS. Do what you will, but don't say I didn't tell ya'!
    - You may need to serve the site over `https` (but you really should, anyway)
 
-## HTTP Basic Authentication
+## Option 1: HTTP Basic Authentication
 
 Since your Pinchflat instance will need to be accessible from the outside world, it's essential that you add some level of authentication. Seriously, it'd be silly to not secure the app. To do so, add both the `BASIC_AUTH_USERNAME` and `BASIC_AUTH_PASSWORD` environment variables to your `docker run` command or Docker container manager.
 
@@ -31,7 +31,7 @@ It's recommended to use the app-provided authentication rather than any authenti
 > [!IMPORTANT]  
 > Test that opening the app makes you enter these credentials before moving on.
 
-## Exposing feed endpoints
+### Exposing feed endpoints
 
 "Wait! I can't serve content to my podcast app now!", you're saying. And you're right!
 
@@ -48,7 +48,22 @@ docker run
   ghcr.io/kieraneglin/pinchflat:latest
 ```
 
-#### Security (or: "Security")
+## Option 2: using your existing authentication solution
+
+If you're doing it this way, I'm going to assume you're pretty technical so this will be _extremely_ high level.
+
+Essentially, you need to add authentication to all routes except the "feed" endpoints. These endpoints handle serving XML, images, media. You can find those routes in the [router](https://github.com/kieraneglin/pinchflat/blob/master/lib/pinchflat_web/router.ex) by searching for `pipe_through :feeds`.
+
+Here's an example NGINX `location` block that works at the time of this writing:
+
+```
+location ~* (^/sources/[^/]+/feed(_image)?|^/media/[^/]+/(stream|episode_image))(\.[a-zA-Z0-9]+)?$ {
+    # You may want to add more here depending on your setup
+    proxy_pass $forward_scheme://$server:$port;
+}
+```
+
+## Security (or: "Security")
 
 This is a technical digression that doesn't impact setup, but it's good to be aware of the security implications of what you're doing.
 
