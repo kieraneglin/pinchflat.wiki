@@ -97,5 +97,5 @@ This is not currently possible and is not a planned feature.
 It's usually best to wait for a new release of Pinchflat so I can verify everything works, but if I'm taking too long or it's urgent you can do this:
 
 1. Open the Docker console for Pinchflat
-2. Run `su` followed up `yt-dlp -U`
+2. Run `su` followed by `yt-dlp -U`
 3. Restart the container
