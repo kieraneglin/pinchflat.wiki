@@ -91,3 +91,11 @@ Once you're confident everything is working as expected, update the Source to do
 ## Can I import my existing library into Pinchflat?
 
 This is not currently possible and is not a planned feature.
+
+## How do I update `yt-dlp` independently from Pinchflat?
+
+It's usually best to wait for a new release of Pinchflat so I can verify everything works, but if I'm taking too long or it's urgent you can do this:
+
+1. Open the Docker console for Pinchflat
+2. Run `su` followed up `yt-dlp -U`
+3. Restart the container
