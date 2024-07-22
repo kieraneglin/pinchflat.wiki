@@ -30,6 +30,8 @@ These are a list of best practices when it comes to writing scripts. Pinchflat h
 - A script may run multiple times for the same event. **Ensure your script behaves idempotently**
 - Your container paths are different than your host paths
   - The script may think an object is stored at `/foo/bar/baz.mp4` (which it is from the container's perspective) but your host may see the same file at `/data/pinchflat/bar/baz.mp4`. Your script may need to account for this
+- You script should only listen for events it cares about and ignore other events
+  - This prevents new events from breaking your scripts
 
 ## Usage
 
@@ -40,7 +42,13 @@ On app boot, a file is created at `<pinchflat config directory>/extras/user-scri
 
 This `lifecycle` file can either use bash or Python 3. `jq` has been installed in the container to help with parsing. The script is called with 2 arguments: the event type and a JSON representation of relevant data for that event (usually this is the JSON that represents a database record).
 
-At current there are two events - `media_downloaded` and `media_deleted`. It's likely I'll forget to update this document if new events get added so it's always worth checking out [this file](https://github.com/kieraneglin/pinchflat/blob/master/lib/pinchflat/lifecycle/user_scripts/command_runner.ex) to see the latest. Look for a line that starts with `@event_types` and that'll tell you what's available!
+At current there are three events - `media_pre_download`, `media_downloaded`, and `media_deleted`. It's likely I'll forget to update this document if new events get added so it's always worth checking out [this file](https://github.com/kieraneglin/pinchflat/blob/master/lib/pinchflat/lifecycle/user_scripts/command_runner.ex) to see the latest. Look for a line that starts with `@event_types` and that'll tell you what's available!
+
+### Preventing media download
+
+The `media_pre_download` event is special because it'll prevent download of a piece of media if the script returns a non-zero status code. This means that you can reject media that doesn't meet complex criteria by returning a non-zero code.
+
+This callback is run immediately before download of media.
 
 ### Example Bash Script
 
