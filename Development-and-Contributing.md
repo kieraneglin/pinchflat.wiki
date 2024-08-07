@@ -19,7 +19,7 @@ _or_
 - Accept when it prompts you to "Reopen in Container"
 - Give it a few minutes while it builds for the first time
 
-When using either of these methods I recommend opening at least two panes in your terminal. One should run the command `docker attach pinchflat-phx-1` to see logs and interact with the Elixir REPL. The other should run `docker compose exec phx zsh` for things like running tests. See the "Top tips" section below for more.
+When using either of these methods I recommend opening at least two panes in your terminal. One should run the command `docker attach pinchflat-phx-1` to see logs and interact with the Elixir REPL. The other should run `docker compose exec phx zsh` for things like running tests. See the "running tests and linting" section below for more.
 
 ### Traditional install
 
