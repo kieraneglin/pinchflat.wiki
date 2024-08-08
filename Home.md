@@ -11,7 +11,3 @@ If it doesn't work for your use case, please make a feature request! You can als
 ## Features
 
 [Main feature list](https://github.com/kieraneglin/pinchflat?tab=readme-ov-file#features)
-
-## Pre-release disclaimer
-
-This is pre-release software and anything can break at any time. I make not guarantees about the stability of this software, forward-compatibility of updates, or integrity (both related to and independent of Pinchflat). Essentially, use at your own risk and expect there will be rough edges for now.
