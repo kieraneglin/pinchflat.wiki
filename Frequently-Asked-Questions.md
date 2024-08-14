@@ -77,8 +77,9 @@ Yes and no. There is no logic for deleting files when they're removed from the s
 You have a few options!
 
 - If it's a small number of videos that won't be updated frequently, create a new playlist with those videos and use _that_ as the source
-- If the titles always contain certain words, enabled advanced mode in your Source (upper right) and use a "Title Filter Regex". This will only download videos whose titles match that regular expression.
+- If the titles always contain certain words, enable advanced mode in your Source (upper right) and use a "Title Filter Regex". This will only download videos whose titles match that regular expression.
 - If you only want to download after a certain date, set the Source's "Download Cutoff Date" to a `YYYY-MM-DD` date. Only videos uploaded _after_ that date will be downloaded
+- If you only want videos that meet a certain minimum or maximum duration, enable advanced mode in your Source (upper right) and use the minimum/maximum duration fields
 
 ## How can I test that filtering works as expected? 
 
