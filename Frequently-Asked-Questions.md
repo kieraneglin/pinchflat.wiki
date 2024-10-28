@@ -1,5 +1,8 @@
 ## How do I get media into Plex/Jellyfin/Kodi?
 
+> [!IMPORTANT]  
+> Plex cannot read metadata from MKV files. Pinchflat saves files as MP4 by default so leave those settings alone
+
 There is no explicit media center integration. Instead, Pinchflat can format the filepath and add metadata in a way that is automatically picked up by media center apps. Here's how to do that, including some best practices:
 
 - Ensure Pinchflat's download directory is in a location that's visible to your media center app
