@@ -6,13 +6,8 @@
 There is no explicit media center integration. Instead, Pinchflat can format the filepath and add metadata in a way that is automatically picked up by media center apps. Here's how to do that, including some best practices:
 
 - Ensure Pinchflat's download directory is in a location that's visible to your media center app
-- Set up your Media Profile
-   - Create a new Media Profile and use the "Media Center" preset. That's it! Or;
-   - Ensure your Media Profile is set to save content in an expected location
-      - Ideally, save it in a new directory like `/shows/`
-      - Must save media into different "season" folders per-year. These folders _must_ follow the format `/Season <number>/`. eg: `/Season {{ season_from_date }}/`
-      - Here's a good full output path template: `/shows/{{ source_custom_name }}/Season {{ season_from_date }}/{{ season_episode_from_date }} - {{ title }}.{{ ext }}`
-      - Change the other Media Profile options as you see fit, ensuring you enable everything under "Media Center Options"
+- Create a new Media Profile with the "Media Center" preset
+   - NOTE: you can tweak the parent directory specified in `Output path template` if needed, but it's critical that you don't change anything else about the `Output path template`
 - Set up your media center app to look for TV shows in the directory created above. In the example above, you'd configure it to look in the `/shows/` directory
    - NOTE: in Plex you likely want to enable `Prefer local metadata` and `Use local assets`. This is found in "TV Shows" > Manage Library > Edit > Advanced
 - NOTE: I strongly recommend keeping your YouTube content in a separate directory from your normal TV shows. It's good to keep things tidy!
