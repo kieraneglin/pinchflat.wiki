@@ -12,6 +12,6 @@ Here's how to set it up:
 3. Locate your config directory for Pinchflat (either on the host or in the container) and look for the `/extras/cookies.txt` file. This file should be empty.
    - If you're decent in the CLI, open the container's console and run `nano /config/extras/cookies.txt`
 4. Paste your cookies from step 1 in the `cookies.txt` file
-5. That's it! You can add a source with private videos (make sure to enable `Use Cookies for Downloading`!)
+5. That's it! You can add a source with private videos (make sure to enable `Use Cookies for Downloading` in your source!)
 
 If you're having trouble, check your Docker container logs. If you see something like `YouTube said: The playlist does not exist`, there's a _very_ high chance the problem is how you've acquired or formatted your cookies which is a concern of `yt-dlp`, not Pinchflat. Feel free to open an issue, but you'll have more luck checking out the `yt-dlp` issue tracker/Discord.
