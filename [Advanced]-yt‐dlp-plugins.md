@@ -7,7 +7,7 @@ For those who might want to install `yt-dlp` plugins, you have two ways you can 
 ## Option 1: Docker volume mounts
 
 1. Map a new path from your host's Pinchflat config directory to `/etc/yt-dlp/plugins` in your container
-   - I would mount it to a new directory in the `extras` directory. Something like `/appdata/pinchflat/extras/yt-dlp-plugins`
+   - I would mount it to a new directory in the `extras` directory. Something like -v `/appdata/pinchflat/extras/yt-dlp-plugins:/etc/yt-dlp/plugins`
 2. Download your plugin of choice, unzip it, and place it in the directory on your host that you referenced in step 1
 3. That's it! You can open a console into the Pinchflat container and run `yt-dlp --verbose` to confirm. Look for the `Extractor Plugins` line
 4. If it's not working, ensure you've read yt-dlp's [documentation](https://github.com/yt-dlp/yt-dlp#installing-plugins) on installing plugins
