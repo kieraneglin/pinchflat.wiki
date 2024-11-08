@@ -1,6 +1,8 @@
 > [!IMPORTANT]  
 > This is a draft document until [#465](https://github.com/kieraneglin/pinchflat/pull/465) is released
 
+> [!WARNING]  
+> Plugins can change the underlying behaviour of `yt-dlp` that Pinchflat relies on. There is no guarantee that Pinchflat will work with plugins installed, nor will any support be provided in troubleshooting or adding compatibility for plugins
 
 For those who might want to install `yt-dlp` plugins, you have two ways you can do it:
 
@@ -15,7 +17,7 @@ For those who might want to install `yt-dlp` plugins, you have two ways you can 
 ## Option 2: Scripting on app boot
 
 1. Familiarize yourself with the [custom lifecycle scripts documentation](https://github.com/kieraneglin/pinchflat/wiki/%5BAdvanced%5D-Custom-lifecycle-scripts)
-2. Create a script to download and unzip your plugin of choice into the container's `/etc/yt-dlp/plugins` directory
+2. Create a script to download and unzip your plugin of choice into the container's `/etc/yt-dlp/plugins` directory on the `app_init` event
    - This is left as an exercise to the reader, but if anyone gets this set up then please leave a comment on [#465](https://github.com/kieraneglin/pinchflat/pull/465) and I'll put it as an example here
    - The containers have `curl` and `zip`/`unzip` available but _not_ `git` due to its impact on final bundle size
 3. Restart the Pinchflat container. That's it! You can open a console into the Pinchflat container and run `yt-dlp --verbose` to confirm - look for the `Extractor Plugins` line. Keep in mind that a failure in your script likely won't prevent the app from booting so keep an eye on your logs for error messages. 
