@@ -42,7 +42,11 @@ On app boot, a file is created at `<pinchflat config directory>/extras/user-scri
 
 This `lifecycle` file can either use bash or Python 3. `jq` has been installed in the container to help with parsing. The script is called with 2 arguments: the event type and a JSON representation of relevant data for that event (usually this is the JSON that represents a database record).
 
-At current there are three events - `media_pre_download`, `media_downloaded`, and `media_deleted`. It's likely I'll forget to update this document if new events get added so it's always worth checking out [this file](https://github.com/kieraneglin/pinchflat/blob/master/lib/pinchflat/lifecycle/user_scripts/command_runner.ex) to see the latest. Look for a line that starts with `@event_types` and that'll tell you what's available!
+At current there are several events - `app_init`, `media_pre_download`, `media_downloaded`, and `media_deleted`. It's likely I'll forget to update this document if new events get added so it's always worth checking out [this file](https://github.com/kieraneglin/pinchflat/blob/master/lib/pinchflat/lifecycle/user_scripts/command_runner.ex) to see the latest. Look for a line that starts with `@event_types` and that'll tell you what's available!
+
+### Running code on application initialization
+
+The `app_init` event runs very early in the app's startup process. One common use of this is to ensure your desired [yt-dlp plugins](https://github.com/kieraneglin/pinchflat/wiki/%5BAdvanced%5D-yt%E2%80%90dlp-plugins) are installed
 
 ### Preventing media download
 
