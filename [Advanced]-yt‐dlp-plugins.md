@@ -1,6 +1,3 @@
-> [!IMPORTANT]  
-> This is a draft document until [#465](https://github.com/kieraneglin/pinchflat/pull/465) is released
-
 > [!WARNING]  
 > Plugins can change the underlying behaviour of `yt-dlp` that Pinchflat relies on. There is no guarantee that Pinchflat will work with plugins installed, nor will any support be provided in troubleshooting or adding compatibility for plugins
 
