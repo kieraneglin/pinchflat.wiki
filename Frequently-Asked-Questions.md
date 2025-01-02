@@ -9,7 +9,7 @@ There is no explicit media center integration. Instead, Pinchflat can format the
 - Create a new Media Profile with the "Media Center" preset
    - NOTE: you can tweak the parent directory specified in `Output path template` if needed, but it's critical that you don't change anything else about the `Output path template`
 - Set up your media center app to look for TV shows in the directory created above. In the example above, you'd configure it to look in the `/shows/` directory
-   - NOTE: in Plex you likely want to enable `Prefer local metadata` and `Use local assets`. This is found in "TV Shows" > Manage Library > Edit > Advanced. This may not be ideal for all users in which case you could look into an NFO or YouTube agent for Plex. Plex is also expecting to add NFO support sometime in early 2025 which _should_ remove the need for this setting
+   - NOTE: in Plex you likely want to create a new library just for YouTube (Settings > Manage > Libraries > Add Library). On this library, you'll want to enable `Prefer local metadata` and `Use local assets` in the "Advanced" library settings section. This may not be ideal for all users in which case you could look into an NFO or YouTube agent for Plex. Plex is also expecting to add NFO support sometime in early 2025 which _should_ remove the need for this setting
 - NOTE: I strongly recommend keeping your YouTube content in a separate directory from your normal TV shows. It's good to keep things tidy!
 
 ## How do I download one-off videos?
