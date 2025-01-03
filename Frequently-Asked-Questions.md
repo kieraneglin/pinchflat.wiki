@@ -22,19 +22,18 @@ Indexing is the act of scanning a channel or playlist (aka: Source) for new medi
 
 There are a few ways to do this. Pinchflat's approach is to build a list of _all_ media belonging to a Source, regardless of any filters or preferences you've applied. It then uses your filters on its internal list of known content to decide what to then download. This has a few benefits, but the biggest one is that changing your filters doesn't mean the Source needs to be indexed again.
 
+If the Source is a channel (rather than a playlist), it's only fully indexed once. After that point indexing only looks for new media and changes to recently indexed media. Keep in mind that forcing a source to be indexed from the UI will fully index a channel top-to-bottom.
+
 ## How frequently should I be indexing a Source?
 
-It's important to set a smart indexing frequency to ensure all sources can be updated in a timely manner (see below). Being too aggressive with indexing can actually result in you waiting _longer_ for new content than if you had set more patient rules!
+It's important to set a smart indexing frequency to ensure all sources can be updated in a timely manner. Being too aggressive with indexing can actually result in you waiting _longer_ for new content than if you had set more patient rules!
 
-There's no hard-and-fast rules here, but you should try to balance channel size vs. upload frequency. Here are some general guidelines:
+There's no hard-and-fast rules here, but you should base it on how often the channel uploads and whether you care about getting the latest content immediately. Here are some rough guidelines:
 
-- Any number of videos and uploads 3+ times a day - use fast indexing (see below)
-- 100+ videos and uploads daily or a few times a week - use fast indexing
-- 1,000+ videos and uploads a few times a month - use fast indexing
-- 100-1,000 videos and uploads a few times a month - index weekly
-- 100-1,000 videos and is and uploads rarely or is a dead channel - index monthly
-- Under 100 videos is so quick to index that it doesn't matter as much. Just set it based on the general frequency of video uploads (eg: if they upload 2-3 times a month, I'd set it to index weekly)
-- If it's a playlist that will rarely change, set it to index monthly
+- Is it a channel that uploads multiple times a day? Set it to either 1 hour or 3 hours
+- Is it a channel you really care about so you want to index its videos ASAP? Use Fast Indexing
+- Is it a channel who's videos are at risk of being deleted within minutes of uploading? Use Fast Indexing
+- For all other channels, set it based on the upload schedule. If they upload weekly, set it to index daily. If they upload monthly, set it to index weekly
 
 ## I just added a new Source, why isn't it indexing or downloading?
 
@@ -58,9 +57,9 @@ For those reasons, it's not recommended to index a large channel frequently. See
 
 Fast Indexing is an option you can set per-source. It's a toggle under the "Index Frequency" field.
 
-Normal indexing uses `yt-dlp` to scan the entire source on your specified frequency, but it's very slow for large sources. This is the most accurate way to find uploaded media with the tradeoff being that pairing a large source with frequent indexing will result in you spending most of your time indexing those sources. Only so many indexing operations can run at the same time, so this can impact your other source's ability to index.
+Normal indexing uses `yt-dlp` to scan the source on your specified frequency, but comparatively slow. You also have to remember that only so many indexing operations can run at the same time which can impact your other source's ability to index.
 
-Fast indexing takes a different approach. It still does an initial scan the slow way but after that it uses an RSS feed or API calls to frequently check for new videos. This has the potential to be hundreds of times faster, but it can miss videos if the uploader un-privates an old video or uploads dozens of videos in the space of a few minutes. To make up for this limitation, a normal index is still run monthly to catch any videos that were missed by fast indexing. Fast indexing overrides the normal index frequency.
+Fast indexing takes a different approach. It still does an initial scan the slow way but after that it uses an RSS feed or API calls to frequently check for new videos. This has the potential to be hundreds of times faster, but it can miss videos in some weird edge cases (eg: uploading dozens of videos within a few minutes of each other). To make up for this limitation, a normal index is still run monthly to catch any videos that were missed by fast indexing. Fast indexing overrides the normal index frequency.
 
 RSS is used by default and you can optionally configure an API key if you need Fast Indexing to be as quick and accurate as possible. Most users are fine with just RSS but the API will give you the fastest and most reliable experience. See the settings page inside Pinchflat for instructions on using the YouTube API.
 
