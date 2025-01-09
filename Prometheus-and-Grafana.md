@@ -11,11 +11,11 @@ Set the `ENABLE_PROMETHEUS` environment variable to _any_ non-empty value. Metri
 Assuming you've got Pinchflat and Prometheus talking to each other, there are some pre-made Grafana dashboards to simplify visualization. The ones to choose from are:
 
 - `application.json`
-- `beam.json`
-- `phoenix.json`
-- `ecto.json`
-- `oban.json`
-- `phoenix_live_view.json`
+- `beam.json` (the underlying Erlang virtual machine)
+- `phoenix.json` (the web framework itself)
+- `ecto.json` (the database connector)
+- `oban.json` (the job runner)
+- `phoenix_live_view.json` (the websocket tech that renders certain views)
 
 Here's how to them them in Grafana:
 
