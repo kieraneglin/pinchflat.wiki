@@ -4,7 +4,7 @@ You can optionally use Pinchflat's Prometheus agent if you want to collect appli
 
 ## Enabling
 
-Set the `ENABLE_PROMETHEUS` to _any_ non-empty value. Metrics will then be made available at `/metrics` for Prometheus to consume
+Set the `ENABLE_PROMETHEUS` environment variable to _any_ non-empty value. Metrics will then be made available at `/metrics` for Prometheus to consume
 
 ## Grafana Dashboards
 
