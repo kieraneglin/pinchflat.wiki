@@ -23,7 +23,7 @@ scrape_configs:
 
 ## Grafana Dashboards
 
-Assuming you've got Pinchflat and Prometheus talking to each other, there are some pre-made Grafana dashboards to simplify visualization. The ones to choose from are:
+The app includes some pre-made Grafana dashboards to simplify visualization. The ones to choose from are:
 
 - `application.json`
 - `beam.json` (the underlying Erlang virtual machine)
