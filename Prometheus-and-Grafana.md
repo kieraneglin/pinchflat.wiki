@@ -12,7 +12,7 @@ If you have trouble with any of these steps, please look for support within thei
 
 ## Enabling
 
-Set the `ENABLE_PROMETHEUS` environment variable to _any_ non-empty value. Metrics will then be made available at `/metrics` for Prometheus to consume. Then, update your Prometheus config to include Pinchflat:
+Set the `ENABLE_PROMETHEUS` environment variable to _any_ non-empty value. Then, update your Prometheus config to include Pinchflat:
 
 ```yaml
 scrape_configs:
